@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!--
+===========================================
+  IMAGE & LINK SLOTS — REPLACE BEFORE DEPLOY
+===========================================
+  IMAGES:
+  - profile-photo            → Hero section, circular (140px diameter)
+  - tata-internship-image    → Experience: Tata Electronics Pvt. Ltd.
+  - akg-internship-image     → Experience: AKG India Pvt. Ltd.
+  - dts-racing-image         → Experience: DTS Racing Team
+  - fmae-internship-image    → Experience: FMAE Composites
+  - cert-cswp-image          → Certifications: CSWP (Dassault Systèmes)
+  - cert-fusion-image        → Certifications: Mastering Fusion (Autodesk)
+  - cert-sap-s4-image        → Certifications: SAP S/4HANA Beyond the Basics
+  - cert-sap-erp-image       → Certifications: SAP ERP Essential Training
+  - cert-sixsigma-gb-image   → Certifications: Six Sigma Green Belt
+  - cert-leansixsigma-image  → Certifications: Lean Six Sigma Foundations
+  - cert-fmae-image          → Certifications: Carbon & Glass Fibre Moulding (FMAE)
+  - cert-formulabharat-image → Certifications: Formula Bharat Volunteer
+  - cert-softskills-image    → Certifications: Professional Soft Skills
+  - cert-f1aero-image        → Certifications: F1 Aerodynamics (Udemy)
+
+  LINKS:
+  - linkedin-url             → Hero section LinkedIn button + Contact section LinkedIn row
+===========================================
+-->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jothisankar S K — Mechanical Engineering Graduate. Fixture Design, Manufacturing Engineering, Motorsport Operations. CSWP Certified.">
+<title>Jothisankar S K — Mechanical Engineer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES — DESIGN TOKENS
+   ============================================================ */
+:root {
+  --bg-base:        #0D0F14;
+  --bg-card:        #161B27;
+  --bg-card-hover:  #1E2433;
+  --accent-teal:    #00C9C8;
+  --accent-amber:   #F5A623;
+  --text-primary:   #E8EAF0;
+  --text-muted:     #6B7280;
+  --border-subtle:  rgba(0,201,200,0.15);
+  --livery-stripe:  3px solid #00C9C8;
+  --font-display:   'Barlow Condensed', sans-serif;
+  --font-body:      'Inter', sans-serif;
+  --font-mono:      'JetBrains Mono', monospace;
+  --radius:         6px;
+  --transition:     0.2s ease;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--accent-teal);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+#navbar {
+  position: fixed;
+  top: 3px; /* sits below scroll progress bar */
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--bg-base);
+  border-bottom: 1px solid rgba(0,201,200,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 60px;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-teal);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  position: relative;
+  transition: color var(--transition);
+  padding-bottom: 2px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent-teal);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-teal);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--accent-teal);
+  transition: all 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile drawer */
+.nav-drawer {
+  display: none;
+  position: fixed;
+  top: 63px;
+  left: 0;
+  width: 100%;
+  background: var(--bg-base);
+  border-bottom: 1px solid rgba(0,201,200,0.2);
+  flex-direction: column;
+  padding: 20px 40px;
+  gap: 20px;
+  z-index: 999;
+  transform: translateY(-10px);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.nav-drawer.open {
+  display: flex;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.nav-drawer a {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  transition: color var(--transition);
+  padding: 12px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,201,200,0.08);
+}
+
+.nav-drawer a:hover {
+  color: var(--accent-teal);
+}
+
+/* ============================================================
+   SECTION UTILITY
+   ============================================================ */
+section {
+  padding: 100px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 48px;
+  display: block;
+}
+
+/* Fade-in animation on scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   IMAGE PLACEHOLDER UTILITY
+   ============================================================ */
+.img-placeholder {
+  background: #1E2433;
+  border: 2px dashed #00C9C8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #00C9C8;
+  text-align: center;
+  width: 100%;
+  border-radius: var(--radius);
+  user-select: none;
+  pointer-events: none;
+}
+
+.img-placeholder.circular {
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+}
+
+.img-placeholder.rect-180 {
+  height: 180px;
+}
+
+.img-placeholder.rect-120 {
+  height: 120px;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 40px 60px;
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  /* Carbon weave texture */
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(0,201,200,0.06) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%230D0F14'/%3E%3Cpath d='M0 2 L2 0 L4 2 L2 4 Z' fill='%23ffffff' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: auto, 4px 4px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 800px;
+  width: 100%;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--accent-teal);
+  letter-spacing: 0.02em;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.tag-pill {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--accent-teal);
+  border: 1px solid rgba(0,201,200,0.4);
+  background: transparent;
+  padding: 4px 14px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-teal);
+  background: transparent;
+  border: 1px solid rgba(0,201,200,0.3);
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  cursor: pointer;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.hero-btn:hover {
+  background: var(--accent-teal);
+  color: var(--bg-base);
+  border-color: var(--accent-teal);
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* Scroll arrow */
+.scroll-arrow {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: bounce 2s infinite;
+  cursor: pointer;
+}
+
+.scroll-arrow span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--accent-teal);
+  border-bottom: 2px solid var(--accent-teal);
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+
+.scroll-arrow span:nth-child(2) {
+  opacity: 0.4;
+  margin-top: -6px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow { animation: none; }
+  @keyframes bounce {}
+}
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+#about {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 60fr 40fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-bio {
+  border-left: var(--livery-stripe);
+  padding-left: 20px;
+}
+
+.about-bio h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  letter-spacing: 0.03em;
+}
+
+.about-bio p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-primary);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* Why Hire Me block */
+.why-hire {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.why-hire h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+
+.why-hire-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.why-hire-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.why-hire-item::before {
+  content: '→';
+  color: var(--accent-teal);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Career Goals block */
+.career-goals {
+  margin-top: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.career-goals h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 10px;
+}
+
+.career-goals p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Stat cards */
+.stats-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent-teal);
+}
+
+.stat-number {
+  font-family: var(--font-mono);
+  font-size: 42px;
+  font-weight: 500;
+  color: var(--accent-amber);
+  line-height: 1;
+  display: block;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 8px;
+  display: block;
+}
+
+/* Key Strengths strip */
+.strengths-strip {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.strengths-strip h3 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+}
+
+.strengths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.strength-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.strength-card:hover {
+  border-color: var(--accent-teal);
+  background: var(--bg-card-hover);
+}
+
+.strength-icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.strength-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.strength-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   EXPERIENCE SECTION
+   ============================================================ */
+#experience {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-subtle);
+  margin-left: -20px;
+}
+
+.exp-card {
+  background: var(--bg-card);
+  border-left: var(--livery-stripe);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color var(--transition), box-shadow var(--transition);
+}
+
+.exp-card.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.exp-card:hover {
+  border-left-color: var(--accent-amber);
+  box-shadow: 0 0 20px rgba(0,201,200,0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-card {
+    opacity: 1;
+    transform: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+}
+
+.exp-image-wrapper {
+  width: 100%;
+}
+
+.exp-body {
+  padding: 24px;
+}
+
+.exp-role {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.exp-company {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-teal);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.exp-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-amber);
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.exp-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.exp-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exp-bullets li {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  padding-left: 16px;
+  position: relative;
+}
+
+.exp-bullets li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--accent-teal);
+  font-size: 14px;
+}
+
+.exp-bullets strong {
+  color: var(--accent-teal);
+}
+
+/* ============================================================
+   PROJECTS SECTION
+   ============================================================ */
+#projects {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+/* Diagonal teal pinstripe top-right corner */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: -8px;
+  width: 60px;
+  height: 2px;
+  background: var(--accent-teal);
+  transform: rotate(-45deg);
+  opacity: 0.6;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,201,200,0.12);
+  border-color: rgba(0,201,200,0.4);
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+  padding-right: 24px;
+}
+
+.project-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-amber);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-teal);
+  border: 1px solid rgba(0,201,200,0.4);
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: transparent;
+}
+
+.project-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-bullets li {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  padding-left: 16px;
+  position: relative;
+}
+
+.project-bullets li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--accent-teal);
+}
+
+/* ============================================================
+   ACHIEVEMENTS SECTION
+   ============================================================ */
+#achievements {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.achievement-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.achievement-card:hover {
+  border-color: var(--accent-teal);
+  background: var(--bg-card-hover);
+}
+
+.achievement-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.achievement-text h4 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.achievement-text p {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   SKILLS SECTION
+   ============================================================ */
+#skills {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Skills Dashboard */
+.skills-dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.skills-category h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.skill-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.skill-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.skill-bar-label span:last-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-teal);
+}
+
+.skill-bar-track {
+  width: 100%;
+  height: 3px;
+  background: var(--border-subtle);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: var(--accent-teal);
+  border-radius: 2px;
+  width: 0;
+  transition: width 1.2s ease;
+}
+
+.skill-bar-fill.visible {
+  /* width set inline via JS */
+}
+
+.skills-label-divider {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.skills-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-chip {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid rgba(0,201,200,0.2);
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: border-color var(--transition), color var(--transition);
+  cursor: default;
+}
+
+.skill-chip:hover {
+  border-color: var(--accent-teal);
+  color: var(--accent-teal);
+}
+
+/* Tools & Technologies */
+.tools-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tools-section h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+}
+
+.tools-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tool-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-amber);
+  background: rgba(245,166,35,0.08);
+  border: 1px solid rgba(245,166,35,0.25);
+  padding: 6px 14px;
+  border-radius: 3px;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.tool-badge:hover {
+  background: rgba(245,166,35,0.15);
+  border-color: var(--accent-amber);
+}
+
+/* ============================================================
+   CERTIFICATIONS SECTION
+   ============================================================ */
+#certifications {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.cert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.cert-card:hover {
+  border-color: rgba(0,201,200,0.4);
+  transform: translateY(-2px);
+}
+
+.cert-body {
+  padding: 16px;
+}
+
+.cert-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.cert-issuer {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.cert-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-amber);
+  margin-bottom: 6px;
+}
+
+.cert-id {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  word-break: break-all;
+  opacity: 0.7;
+}
+
+/* ============================================================
+   LEADERSHIP SECTION
+   ============================================================ */
+#leadership {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.leadership-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: var(--livery-stripe);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.leadership-card:hover {
+  box-shadow: 0 0 20px rgba(0,201,200,0.08);
+}
+
+.leadership-role {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.leadership-org {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--accent-teal);
+  margin-bottom: 6px;
+}
+
+.leadership-period {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-amber);
+  margin-bottom: 12px;
+}
+
+.leadership-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   EDUCATION SECTION
+   ============================================================ */
+#education {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.edu-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 32px;
+}
+
+.edu-timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-teal), rgba(0,201,200,0.1));
+}
+
+.edu-entry {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.edu-entry:last-child {
+  margin-bottom: 0;
+}
+
+.edu-dot {
+  position: absolute;
+  left: -28px;
+  top: 20px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  border: 3px solid var(--bg-base);
+  box-shadow: 0 0 0 2px var(--accent-teal);
+  flex-shrink: 0;
+}
+
+.edu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: var(--livery-stripe);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: border-color var(--transition);
+}
+
+.edu-card:hover {
+  border-left-color: var(--accent-amber);
+}
+
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: 0.03em;
+}
+
+.edu-institution {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.edu-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.edu-year {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-amber);
+}
+
+.edu-grade {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-teal);
+}
+
+/* ============================================================
+   CONTACT SECTION
+   ============================================================ */
+#contact {
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1200px;
+  padding: 100px 40px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0,201,200,0.2);
+  border-radius: var(--radius);
+  padding: 48px;
+  max-width: 560px;
+  width: 100%;
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: 0.03em;
+}
+
+.contact-subline {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-left: 3px solid rgba(0,201,200,0.2);
+  margin-bottom: 12px;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.contact-row:hover {
+  border-left-color: var(--accent-teal);
+  color: var(--accent-teal);
+  background: rgba(0,201,200,0.04);
+}
+
+.contact-row.non-clickable {
+  cursor: default;
+}
+
+.contact-row.non-clickable:hover {
+  border-left-color: rgba(0,201,200,0.4);
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.contact-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 32px 40px;
+  text-align: center;
+}
+
+footer p {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+footer span.dot {
+  color: var(--accent-teal);
+  margin: 0 6px;
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET 768px
+   ============================================================ */
+@media (max-width: 768px) {
+  section {
+    padding: 80px 24px;
+  }
+
+  #navbar {
+    padding: 0 24px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-drawer {
+    padding: 16px 24px;
+  }
+
+  .hero-name {
+    font-size: 52px;
+  }
+
+  .hero-title {
+    font-size: 16px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skills-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-card {
+    padding: 32px 24px;
+  }
+
+  footer {
+    padding: 24px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE 480px
+   ============================================================ */
+@media (max-width: 480px) {
+  .hero-name {
+    font-size: 40px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-btn {
+    justify-content: center;
+  }
+
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-card {
+    padding: 24px 16px;
+  }
+
+  .contact-heading {
+    font-size: 28px;
+  }
+
+  .strengths-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   SECTION WRAPPER — outer container spans full width for bg
+   ============================================================ */
+.section-outer {
+  width: 100%;
+}
+
+.section-outer:nth-child(even) {
+  background: rgba(22, 27, 39, 0.3);
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCROLL PROGRESS BAR
+     ============================================================ -->
+<div id="scroll-progress" role="progressbar" aria-label="Page scroll progress"></div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <a class="nav-logo" href="#hero">JOTHISANKAR S K</a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#experience" class="nav-link">Experience</a></li>
+    <li><a href="#projects" class="nav-link">Projects</a></li>
+    <li><a href="#achievements" class="nav-link">Achievements</a></li>
+    <li><a href="#skills" class="nav-link">Skills</a></li>
+    <li><a href="#certifications" class="nav-link">Certifications</a></li>
+    <li><a href="#education" class="nav-link">Education</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<nav class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+  <a href="#about" class="drawer-link">About</a>
+  <a href="#experience" class="drawer-link">Experience</a>
+  <a href="#projects" class="drawer-link">Projects</a>
+  <a href="#achievements" class="drawer-link">Achievements</a>
+  <a href="#skills" class="drawer-link">Skills</a>
+  <a href="#certifications" class="drawer-link">Certifications</a>
+  <a href="#education" class="drawer-link">Education</a>
+  <a href="#contact" class="drawer-link">Contact</a>
+</nav>
+
+<!-- ============================================================
+     SECTION 1 — HERO
+     ============================================================ -->
+<section id="hero" aria-label="Hero introduction">
+  <div class="hero-content">
+
+    <!-- IMAGE SLOT: profile-photo — Replace src with actual image path -->
+    <div class="img-placeholder circular" role="img" aria-label="Profile photo placeholder">
+      [ profile-photo ]
+    </div>
+
+    <h1 class="hero-name">JOTHISANKAR S K</h1>
+    <p class="hero-title">Mechanical Engineering Graduate</p>
+
+    <div class="hero-tags" role="list" aria-label="Specialisations">
+      <span class="tag-pill" role="listitem">Fixture Design</span>
+      <span class="tag-pill" role="listitem">Manufacturing Engineering</span>
+      <span class="tag-pill" role="listitem">Motorsport Operations</span>
+    </div>
+
+    <div class="hero-buttons" role="group" aria-label="Contact and social links">
+
+      <a class="hero-btn" href="mailto:Jothisankarsk@gmail.com" aria-label="Send email">
+        <span aria-hidden="true">📧</span> Email
+      </a>
+
+      <a class="hero-btn" href="tel:+919944642846" aria-label="Call phone number">
+        <span aria-hidden="true">📞</span> +91 99446 42846
+      </a>
+
+      <!-- LINK SLOT: linkedin-url — Replace href with actual LinkedIn profile URL -->
+      <a class="hero-btn" href="#" aria-label="LinkedIn profile" rel="noopener noreferrer" target="_blank">
+        <span aria-hidden="true">💼</span> LinkedIn
+      </a>
+
+      <a class="hero-btn" href="https://wa.me/919944642846" aria-label="WhatsApp chat" rel="noopener noreferrer" target="_blank">
+        <span aria-hidden="true">💬</span> WhatsApp
+      </a>
+
+    </div>
+
+    <p class="hero-tagline">"Built in the workshop, proven on the track."</p>
+  </div>
+
+  <!-- Scroll indicator -->
+  <a class="scroll-arrow" href="#about" aria-label="Scroll to about section">
+    <span></span>
+    <span></span>
+  </a>
+</section>
+
+<!-- ============================================================
+     SECTION 2 — ABOUT / WHY HIRE ME
+     ============================================================ -->
+<div class="section-outer">
+<section id="about" aria-label="About Jothisankar">
+  <span class="section-label">// ABOUT</span>
+
+  <div class="about-grid fade-in">
+
+    <!-- Left: Bio -->
+    <div class="about-bio">
+      <h3>Professional Summary</h3>
+      <p>
+        Mechanical Engineering graduate (CGPA 8.05) with hands-on experience across fixture design,
+        composite manufacturing, and motorsport operations. CSWP-certified. Built real fixtures,
+        tested real prototypes, worked real race weekends.
+      </p>
+      <p>
+        I bridge the gap between CAD models and physical reality — from SolidWorks assemblies
+        to pit lane decisions. Whether it's optimising a fixture for DFM, analysing stress at
+        a thread root, or fine-tuning suspension geometry under race-day pressure, I bring
+        engineering rigour and workshop instinct to every challenge.
+      </p>
+
+      <!-- Why Hire Me -->
+      <div class="why-hire">
+        <h4>// WHY HIRE ME</h4>
+        <ul class="why-hire-list">
+          <li class="why-hire-item">CSWP-certified with real-world fixture design experience at Tata Electronics — not just academic CAD.</li>
+          <li class="why-hire-item">Exposed 10–30% cost gaps in production fixtures via should-cost methodology, directly supporting procurement decisions.</li>
+          <li class="why-hire-item">Hands-on composite manufacturing experience in motorsport-grade carbon and glass fibre components.</li>
+          <li class="why-hire-item">4–6 championship campaigns as pit crew — understands speed, precision, and high-pressure teamwork.</li>
+          <li class="why-hire-item">Cross-functional collaborator: worked with global engineering teams at AKG India on industrial cooling systems.</li>
+          <li class="why-hire-item">FEA-proven design decisions — validated composite chassis concepts against steel using ANSYS.</li>
+        </ul>
+      </div>
+
+      <!-- Career Goals -->
+      <div class="career-goals">
+        <h4>// CAREER GOALS</h4>
+        <p>
+          Targeting roles in fixture design, manufacturing engineering, and motorsport technical operations.
+          Aspiring to lead product validation teams at the intersection of precision engineering and
+          high-performance applications — where every gram and every micron matters.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Stat Cards -->
+    <div class="stats-stack">
+
+      <div class="stat-card fade-in">
+        <span class="stat-number" data-target="10" data-suffix="+">0</span>
+        <span class="stat-label">Production Fixtures Analysed</span>
+      </div>
+
+      <div class="stat-card fade-in">
+        <span class="stat-number" data-target="20" data-suffix="+">0</span>
+        <span class="stat-label">Prototypes 3D Printed</span>
+      </div>
+
+      <div class="stat-card fade-in">
+        <span class="stat-number" data-target="6" data-suffix="">0</span>
+        <span class="stat-label">Championship Campaigns</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Key Strengths -->
+  <div class="strengths-strip fade-in">
+    <h3>// KEY STRENGTHS</h3>
+    <div class="strengths-grid">
+
+      <div class="strength-card">
+        <span class="strength-icon">🔧</span>
+        <div class="strength-title">Fixture Design & DFM</div>
+        <p class="strength-desc">End-to-end fixture development with GD&T precision and manufacturability baked in from day one.</p>
+      </div>
+
+      <div class="strength-card">
+        <span class="strength-icon">🏎️</span>
+        <div class="strength-title">Motorsport Engineering</div>
+        <p class="strength-desc">Race-day pit crew experience across formula car campaigns — suspension, brakes, tyres, scrutiny.</p>
+      </div>
+
+      <div class="strength-card">
+        <span class="strength-icon">🖨️</span>
+        <div class="strength-title">Rapid Prototyping</div>
+        <p class="strength-desc">20+ FDM prototypes across PLA/PETG/ABS/TPU validating fixture concepts before hard tooling.</p>
+      </div>
+
+      <div class="strength-card">
+        <span class="strength-icon">📐</span>
+        <div class="strength-title">FEA & Simulation</div>
+        <p class="strength-desc">ANSYS structural analysis for real-world stress, fracture, and material selection decisions.</p>
+      </div>
+
+      <div class="strength-card">
+        <span class="strength-icon">🧵</span>
+        <div class="strength-title">Composites Manufacturing</div>
+        <p class="strength-desc">CF/GF layup, curing, and QC for motorsport structural components — defect detection included.</p>
+      </div>
+
+      <div class="strength-card">
+        <span class="strength-icon">💰</span>
+        <div class="strength-title">Should-Cost Analysis</div>
+        <p class="strength-desc">Procurement-ready cost gap reports exposing 10–30% inefficiencies in production fixtures.</p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 3 — EXPERIENCE
+     ============================================================ -->
+<div class="section-outer">
+<section id="experience" aria-label="Work and internship experience">
+  <span class="section-label">// EXPERIENCE</span>
+
+  <div class="timeline">
+
+    <!-- CARD 1: Tata Electronics -->
+    <article class="exp-card fade-in" aria-label="Tata Electronics internship">
+      <div class="exp-image-wrapper">
+        <!-- IMAGE SLOT: tata-internship-image — Replace src with actual Tata internship photo -->
+        <div class="img-placeholder rect-180" role="img" aria-label="Tata Electronics internship photo placeholder">
+          [ tata-internship-image ]
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Fixture Design Intern</div>
+        <div class="exp-company">Tata Electronics Pvt. Ltd.</div>
+        <div class="exp-meta">
+          <span>📅 Jan 2026 – Jun 2026</span>
+          <span>📍 Hosur</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Analysed 10+ production fixtures via should-cost method — exposed <strong>10–30% cost gaps</strong> supporting procurement negotiations</li>
+          <li>Designed SolidWorks fixtures with <strong>GD&T &amp; DFM</strong> principles alongside application engineers</li>
+          <li>3D printed <strong>20+ prototypes</strong> on PRATHAM 6.0 (PLA/PETG/ABS/TPU) to validate designs before hard tooling</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- CARD 2: AKG India -->
+    <article class="exp-card fade-in" aria-label="AKG India internship">
+      <div class="exp-image-wrapper">
+        <!-- IMAGE SLOT: akg-internship-image — Replace src with actual AKG internship photo -->
+        <div class="img-placeholder rect-180" role="img" aria-label="AKG India internship photo placeholder">
+          [ akg-internship-image ]
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Design Intern</div>
+        <div class="exp-company">AKG India Pvt. Ltd.</div>
+        <div class="exp-meta">
+          <span>📅 Jun 2025 – Jul 2025</span>
+          <span>📍 Coimbatore</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Modelled components &amp; assemblies in SolidWorks (<strong>CSWP level</strong>) for industrial radiator applications</li>
+          <li>Collaborated with global &amp; domestic engineering teams on cooling system design updates</li>
+          <li>Shopfloor exposure: <strong>fin making, brazing &amp; welding</strong> in heat exchanger fabrication</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- CARD 3: DTS Racing -->
+    <article class="exp-card fade-in" aria-label="DTS Racing Team experience">
+      <div class="exp-image-wrapper">
+        <!-- IMAGE SLOT: dts-racing-image — Replace src with actual DTS Racing photo -->
+        <div class="img-placeholder rect-180" role="img" aria-label="DTS Racing Team photo placeholder">
+          [ dts-racing-image ]
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Race Mechanic &amp; Technical Intern</div>
+        <div class="exp-company">DTS Racing Team</div>
+        <div class="exp-meta">
+          <span>📅 Jan 2023 – Dec 2025</span>
+          <span>📍 Coimbatore</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Pit crew across <strong>4–6 championship campaigns</strong> on <strong>F4 LGB &amp; F1300</strong> formula cars</li>
+          <li>Tyre changes, suspension setup, brake bleeding &amp; scrutiny checks under race-day time pressure</li>
+          <li>Assisted race engineer on <strong>suspension geometry adjustments</strong> using driver lap data &amp; feedback</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- CARD 4: FMAE -->
+    <article class="exp-card fade-in" aria-label="FMAE Manufacturing internship">
+      <div class="exp-image-wrapper">
+        <!-- IMAGE SLOT: fmae-internship-image — Replace src with actual FMAE internship photo -->
+        <div class="img-placeholder rect-180" role="img" aria-label="FMAE internship photo placeholder">
+          [ fmae-internship-image ]
+        </div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Manufacturing Intern — Carbon Fibre &amp; Composites</div>
+        <div class="exp-company">FMAE</div>
+        <div class="exp-meta">
+          <span>📅 Feb 2025</span>
+          <span>📍 Coimbatore</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Executed CF &amp; GF moulding — layup sequencing, material selection &amp; curing for <strong>motorsport structural components</strong></li>
+          <li>QC inspection for composite defects: <strong>delamination, voids &amp; resin starvation</strong></li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 4 — PROJECTS
+     ============================================================ -->
+<div class="section-outer">
+<section id="projects" aria-label="Engineering projects">
+  <span class="section-label">// PROJECTS</span>
+
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <article class="project-card fade-in" aria-label="EV Chassis FEA Study project">
+      <h3 class="project-title">EV Chassis — GFRP vs Steel FEA Study</h3>
+      <p class="project-meta">📅 Sep 2025 – May 2026 &nbsp;|&nbsp; 🛠 SolidWorks + ANSYS</p>
+      <div class="project-tags" role="list" aria-label="Technology tags">
+        <span class="tech-tag" role="listitem">FEA</span>
+        <span class="tech-tag" role="listitem">SolidWorks</span>
+        <span class="tech-tag" role="listitem">ANSYS</span>
+        <span class="tech-tag" role="listitem">Composites</span>
+        <span class="tech-tag" role="listitem">EV</span>
+      </div>
+      <ul class="project-bullets">
+        <li>Modular chassis concept optimised for lightweight &amp; crash safety</li>
+        <li>FEA proved GFRP offers superior strength-to-weight vs traditional steel</li>
+        <li>Positioned composites as viable alternative for future EV platforms</li>
+      </ul>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project-card fade-in" aria-label="Fracture Analysis project">
+      <h3 class="project-title">Fracture Analysis of Threaded Fastener</h3>
+      <p class="project-meta">📅 Mar 2025 &nbsp;|&nbsp; 🛠 ANSYS</p>
+      <div class="project-tags" role="list" aria-label="Technology tags">
+        <span class="tech-tag" role="listitem">FEA</span>
+        <span class="tech-tag" role="listitem">ANSYS</span>
+        <span class="tech-tag" role="listitem">Structural Analysis</span>
+        <span class="tech-tag" role="listitem">SAE 1005</span>
+      </div>
+      <ul class="project-bullets">
+        <li>Static structural FEA on SAE 1005 steel fastener under axial &amp; shear loading</li>
+        <li>Mapped stress concentration at thread roots → correlated to real-world crack initiation &amp; fracture propagation</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 5 — ACHIEVEMENTS
+     ============================================================ -->
+<div class="section-outer">
+<section id="achievements" aria-label="Achievements and highlights">
+  <span class="section-label">// ACHIEVEMENTS &amp; HIGHLIGHTS</span>
+
+  <div class="achievements-grid">
+
+    <div class="achievement-card fade-in">
+      <span class="achievement-icon">🏆</span>
+      <div class="achievement-text">
+        <h4>CSWP Certified — Top Tier CAD</h4>
+        <p>Achieved Certified SolidWorks Professional status (Mar 2025) — industry benchmark for parametric 3D modelling and assemblies.</p>
+      </div>
+    </div>
+
+    <div class="achievement-card fade-in">
+      <span class="achievement-icon">💡</span>
+      <div class="achievement-text">
+        <h4>10–30% Cost Gap Discovery</h4>
+        <p>Identified procurement-level cost inefficiencies across 10+ fixtures at Tata Electronics via should-cost methodology.</p>
+      </div>
+    </div>
+
+    <div class="achievement-card fade-in">
+      <span class="achievement-icon">🏎️</span>
+      <div class="achievement-text">
+        <h4>Formula Race Campaigner</h4>
+        <p>Active pit crew across 4–6 national formula car championships (F4 LGB &amp; F1300) — from pre-season prep to race-day execution.</p>
+      </div>
+    </div>
+
+    <div class="achievement-card fade-in">
+      <span class="achievement-icon">🖨️</span>
+      <div class="achievement-text">
+        <h4>20+ Prototypes Validated</h4>
+        <p>Completed full design-to-prototype loop for 20+ fixture iterations across PLA, PETG, ABS and TPU on PRATHAM 6.0.</p>
+      </div>
+    </div>
+
+    <div class="achievement-card fade-in">
+      <span class="achievement-icon">🧪</span>
+      <div class="achievement-text">
+        <h4>FEA-Backed Material Decisions</h4>
+        <p>Proved GFRP outperforms steel in EV chassis applications through ANSYS simulation — backed by quantified structural data.</p>
+      </div>
+    </div>
+
+    <div class="achievement-card fade-in">
+      <span class="achievement-icon">🎓</span>
+      <div class="achievement-text">
+        <h4>CGPA 8.05 — B.E. Mechanical</h4>
+        <p>Consistently strong academic performance at Kumaraguru College of Technology while simultaneously accumulating industry experience.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 6 — SKILLS DASHBOARD
+     ============================================================ -->
+<div class="section-outer">
+<section id="skills" aria-label="Skills and technologies">
+  <span class="section-label">// SKILLS DASHBOARD</span>
+
+  <!-- Proficiency bars -->
+  <div class="skills-dashboard fade-in">
+
+    <div class="skills-category">
+      <h4>// Design &amp; Engineering</h4>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>SolidWorks (CSWP)</span><span>95%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>GD&amp;T</span><span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>DFM</span><span>80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Fixture Design</span><span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>FEA (ANSYS)</span><span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Engineering Drawings</span><span>88%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <h4>// Manufacturing &amp; Operations</h4>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>FDM 3D Printing</span><span>90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Composite Manufacturing</span><span>78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Should Costing</span><span>82%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Heat Exchanger Design</span><span>70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Race Engineering</span><span>80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+      </div>
+
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Lean Six Sigma</span><span>72%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="72"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- All Skills Chips -->
+  <span class="skills-label-divider">// ALL SKILLS</span>
+  <div class="skills-chip-grid fade-in" role="list" aria-label="All skills">
+    <span class="skill-chip" role="listitem">SolidWorks (CSWP)</span>
+    <span class="skill-chip" role="listitem">GD&amp;T</span>
+    <span class="skill-chip" role="listitem">DFM</span>
+    <span class="skill-chip" role="listitem">Should Costing</span>
+    <span class="skill-chip" role="listitem">Fixture Design</span>
+    <span class="skill-chip" role="listitem">FDM 3D Printing</span>
+    <span class="skill-chip" role="listitem">Design Validation</span>
+    <span class="skill-chip" role="listitem">FEA (ANSYS)</span>
+    <span class="skill-chip" role="listitem">Engineering Drawings</span>
+    <span class="skill-chip" role="listitem">Composite Manufacturing</span>
+    <span class="skill-chip" role="listitem">Race Engineering</span>
+    <span class="skill-chip" role="listitem">Heat Exchanger Design</span>
+    <span class="skill-chip" role="listitem">SAP ERP</span>
+    <span class="skill-chip" role="listitem">Lean Six Sigma</span>
+  </div>
+
+  <!-- Tools & Technologies -->
+  <div class="tools-section fade-in">
+    <h4>// TOOLS &amp; TECHNOLOGIES</h4>
+    <div class="tools-grid" role="list" aria-label="Tools and technologies">
+      <span class="tool-badge" role="listitem">SolidWorks</span>
+      <span class="tool-badge" role="listitem">ANSYS</span>
+      <span class="tool-badge" role="listitem">Autodesk Fusion 360</span>
+      <span class="tool-badge" role="listitem">SAP S/4HANA</span>
+      <span class="tool-badge" role="listitem">PRATHAM 6.0 (FDM)</span>
+      <span class="tool-badge" role="listitem">GD&amp;T Callouts</span>
+      <span class="tool-badge" role="listitem">Microsoft Office</span>
+      <span class="tool-badge" role="listitem">Carbon Fibre Layup</span>
+      <span class="tool-badge" role="listitem">F4 LGB / F1300</span>
+      <span class="tool-badge" role="listitem">SAP ERP</span>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 7 — CERTIFICATIONS
+     ============================================================ -->
+<div class="section-outer">
+<section id="certifications" aria-label="Certifications">
+  <span class="section-label">// CERTIFICATIONS</span>
+
+  <div class="cert-grid">
+
+    <!-- Cert 1: CSWP -->
+    <article class="cert-card fade-in" aria-label="CSWP certification">
+      <!-- IMAGE SLOT: cert-cswp-image — Replace src with CSWP certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="CSWP certificate image placeholder">
+        [ cert-cswp-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">Certified SOLIDWORKS Professional (CSWP)</div>
+        <div class="cert-issuer">Dassault Systèmes</div>
+        <div class="cert-date">Mar 2025</div>
+        <div class="cert-id">ID: C-7FK8Z2SCMP</div>
+      </div>
+    </article>
+
+    <!-- Cert 2: Fusion -->
+    <article class="cert-card fade-in" aria-label="Autodesk Fusion certification">
+      <!-- IMAGE SLOT: cert-fusion-image — Replace src with Fusion certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="Fusion certification image placeholder">
+        [ cert-fusion-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">Mastering Fusion for CAD</div>
+        <div class="cert-issuer">Autodesk</div>
+        <div class="cert-date">Oct 2025</div>
+        <div class="cert-id">ID: AP040309848118568...</div>
+      </div>
+    </article>
+
+    <!-- Cert 3: SAP S/4HANA -->
+    <article class="cert-card fade-in" aria-label="SAP S4HANA certification">
+      <!-- IMAGE SLOT: cert-sap-s4-image — Replace src with SAP S4HANA certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="SAP S4HANA certificate image placeholder">
+        [ cert-sap-s4-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">SAP S/4HANA: Beyond the Basics</div>
+        <div class="cert-issuer">LinkedIn</div>
+        <div class="cert-date">Jul 2025</div>
+      </div>
+    </article>
+
+    <!-- Cert 4: SAP ERP -->
+    <article class="cert-card fade-in" aria-label="SAP ERP certification">
+      <!-- IMAGE SLOT: cert-sap-erp-image — Replace src with SAP ERP certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="SAP ERP certificate image placeholder">
+        [ cert-sap-erp-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">SAP ERP Essential Training</div>
+        <div class="cert-issuer">LinkedIn</div>
+        <div class="cert-date">Jul 2025</div>
+      </div>
+    </article>
+
+    <!-- Cert 5: Six Sigma GB -->
+    <article class="cert-card fade-in" aria-label="Six Sigma Green Belt certification">
+      <!-- IMAGE SLOT: cert-sixsigma-gb-image — Replace src with Six Sigma Green Belt certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="Six Sigma Green Belt certificate image placeholder">
+        [ cert-sixsigma-gb-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">Six Sigma: Green Belt</div>
+        <div class="cert-issuer">LinkedIn</div>
+        <div class="cert-date">Jun 2025</div>
+      </div>
+    </article>
+
+    <!-- Cert 6: Lean Six Sigma -->
+    <article class="cert-card fade-in" aria-label="Lean Six Sigma certification">
+      <!-- IMAGE SLOT: cert-leansixsigma-image — Replace src with Lean Six Sigma certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="Lean Six Sigma certificate image placeholder">
+        [ cert-leansixsigma-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">Lean Six Sigma Foundations</div>
+        <div class="cert-issuer">LinkedIn</div>
+        <div class="cert-date">Jun 2025</div>
+      </div>
+    </article>
+
+    <!-- Cert 7: FMAE -->
+    <article class="cert-card fade-in" aria-label="FMAE carbon fibre certification">
+      <!-- IMAGE SLOT: cert-fmae-image — Replace src with FMAE certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="FMAE certificate image placeholder">
+        [ cert-fmae-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">Carbon &amp; Glass Fibre Moulding</div>
+        <div class="cert-issuer">FMAE</div>
+        <div class="cert-date">Mar 2025</div>
+        <div class="cert-id">ID: WIP20250101</div>
+      </div>
+    </article>
+
+    <!-- Cert 8: Formula Bharat -->
+    <article class="cert-card fade-in" aria-label="Formula Bharat volunteer certification">
+      <!-- IMAGE SLOT: cert-formulabharat-image — Replace src with Formula Bharat certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="Formula Bharat certificate image placeholder">
+        [ cert-formulabharat-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">Formula Bharat Volunteer</div>
+        <div class="cert-issuer">Formula Bharat</div>
+        <div class="cert-date">Jan 2025</div>
+        <div class="cert-id">ID: FB2025V0S030</div>
+      </div>
+    </article>
+
+    <!-- Cert 9: Soft Skills -->
+    <article class="cert-card fade-in" aria-label="Professional Soft Skills certification">
+      <!-- IMAGE SLOT: cert-softskills-image — Replace src with Soft Skills certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="Soft Skills certificate image placeholder">
+        [ cert-softskills-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">Professional Soft Skills Learning Pathway</div>
+        <div class="cert-issuer">LinkedIn</div>
+        <div class="cert-date">Dec 2024</div>
+      </div>
+    </article>
+
+    <!-- Cert 10: F1 Aerodynamics -->
+    <article class="cert-card fade-in" aria-label="F1 Aerodynamics certification">
+      <!-- IMAGE SLOT: cert-f1aero-image — Replace src with F1 Aerodynamics certificate image -->
+      <div class="img-placeholder rect-120" role="img" aria-label="F1 Aerodynamics certificate image placeholder">
+        [ cert-f1aero-image ]
+      </div>
+      <div class="cert-body">
+        <div class="cert-name">F1 Aerodynamics: CFD Models &amp; Jobs in F1</div>
+        <div class="cert-issuer">Udemy</div>
+        <div class="cert-date">May 2024</div>
+        <div class="cert-id">ID: UC-c57fbd92-2798...</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 8 — LEADERSHIP
+     ============================================================ -->
+<div class="section-outer">
+<section id="leadership" aria-label="Leadership experience">
+  <span class="section-label">// LEADERSHIP EXPERIENCE</span>
+
+  <div class="leadership-grid">
+
+    <div class="leadership-card fade-in">
+      <div class="leadership-role">Pit Crew Lead — Race Weekends</div>
+      <div class="leadership-org">DTS Racing Team</div>
+      <div class="leadership-period">2023 – 2025 · Coimbatore</div>
+      <p class="leadership-desc">
+        Coordinated pit crew operations across multiple championship campaigns. Managed real-time
+        decision-making on tyre strategy, brake bleeding, and suspension adjustments under
+        extreme time pressure. Acted as the liaison between the race engineer and mechanic crew.
+      </p>
+    </div>
+
+    <div class="leadership-card fade-in">
+      <div class="leadership-role">Technical Volunteer</div>
+      <div class="leadership-org">Formula Bharat 2025</div>
+      <div class="leadership-period">Jan 2025</div>
+      <p class="leadership-desc">
+        Supported scrutiny and technical inspection operations at India's premier Formula SAE-style
+        event. Collaborated with engineering teams from colleges across the country to ensure
+        vehicles met regulations before competition.
+      </p>
+    </div>
+
+    <div class="leadership-card fade-in">
+      <div class="leadership-role">Design & Prototyping Lead</div>
+      <div class="leadership-org">Tata Electronics — Fixture Validation</div>
+      <div class="leadership-period">Jan 2026 – Jun 2026 · Hosur</div>
+      <p class="leadership-desc">
+        Took end-to-end ownership of prototype validation pipeline — from initial SolidWorks fixture
+        design through 3D printing iterations to final design sign-off. Interfaced directly with
+        application engineers and procurement teams.
+      </p>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 9 — EDUCATION
+     ============================================================ -->
+<div class="section-outer">
+<section id="education" aria-label="Educational background">
+  <span class="section-label">// EDUCATION</span>
+
+  <div class="edu-timeline">
+
+    <div class="edu-entry fade-in">
+      <div class="edu-dot" aria-hidden="true"></div>
+      <div class="edu-card">
+        <div class="edu-degree">B.E. Mechanical Engineering</div>
+        <div class="edu-institution">Kumaraguru College of Technology, Coimbatore</div>
+        <div class="edu-meta-row">
+          <span class="edu-year">2022 – 2026</span>
+          <span class="edu-grade">CGPA: 8.05</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-entry fade-in">
+      <div class="edu-dot" aria-hidden="true"></div>
+      <div class="edu-card">
+        <div class="edu-degree">HSC — Higher Secondary Certificate</div>
+        <div class="edu-institution">Global Pathways Matriculation Higher Secondary School</div>
+        <div class="edu-meta-row">
+          <span class="edu-year">2020 – 2022</span>
+          <span class="edu-grade">89.5%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-entry fade-in">
+      <div class="edu-dot" aria-hidden="true"></div>
+      <div class="edu-card">
+        <div class="edu-degree">SSLC — Secondary School Leaving Certificate</div>
+        <div class="edu-institution">Global Pathways Matriculation Higher Secondary School</div>
+        <div class="edu-meta-row">
+          <span class="edu-year">2020</span>
+          <span class="edu-grade">82%</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 10 — CONTACT
+     ============================================================ -->
+<div class="section-outer">
+<section id="contact" aria-label="Contact information">
+  <span class="section-label">// CONTACT</span>
+
+  <div class="contact-card fade-in">
+    <h2 class="contact-heading">Let's Build Something Fast.</h2>
+    <p class="contact-subline">Open to fixture design, manufacturing, and motorsport engineering roles.</p>
+
+    <a class="contact-row" href="mailto:Jothisankarsk@gmail.com" aria-label="Email Jothisankar">
+      <span class="contact-icon" aria-hidden="true">📧</span>
+      <span>Jothisankarsk@gmail.com</span>
+    </a>
+
+    <a class="contact-row" href="tel:+919944642846" aria-label="Call Jothisankar">
+      <span class="contact-icon" aria-hidden="true">📞</span>
+      <span>+91 99446-42846</span>
+    </a>
+
+    <a class="contact-row" href="https://wa.me/919944642846" aria-label="WhatsApp Jothisankar" rel="noopener noreferrer" target="_blank">
+      <span class="contact-icon" aria-hidden="true">💬</span>
+      <span>WhatsApp</span>
+    </a>
+
+    <!-- LINK SLOT: linkedin-url — Replace href with actual LinkedIn profile URL -->
+    <a class="contact-row" href="#" aria-label="Jothisankar LinkedIn profile" rel="noopener noreferrer" target="_blank">
+      <span class="contact-icon" aria-hidden="true">💼</span>
+      <span>LinkedIn</span>
+    </a>
+
+    <div class="contact-row non-clickable" aria-label="Location: Coimbatore, India" role="text">
+      <span class="contact-icon" aria-hidden="true">📍</span>
+      <span>Coimbatore, India</span>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer role="contentinfo">
+  <p>© 2026 Jothisankar S K <span class="dot" aria-hidden="true">·</span> Built for Opportunities</p>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT — VANILLA ONLY
+     ============================================================ -->
+<script>
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+(function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+  if (!bar) return;
+
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = pct + '%';
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+})();
+
+/* ============================================================
+   HAMBURGER NAV
+   ============================================================ */
+(function initHamburger() {
+  const btn = document.getElementById('hamburger');
+  const drawer = document.getElementById('nav-drawer');
+  if (!btn || !drawer) return;
+
+  function closeDrawer() {
+    btn.classList.remove('open');
+    drawer.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  btn.addEventListener('click', function () {
+    const isOpen = drawer.classList.contains('open');
+    if (isOpen) {
+      closeDrawer();
+    } else {
+      btn.classList.add('open');
+      drawer.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // Close on drawer link click
+  drawer.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // Close on outside click
+  document.addEventListener('click', function (e) {
+    if (!btn.contains(e.target) && !drawer.contains(e.target)) {
+      closeDrawer();
+    }
+  });
+})();
+
+/* ============================================================
+   NAV ACTIVE SECTION HIGHLIGHT
+   ============================================================ */
+(function initNavHighlight() {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(function (link) {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-60px 0px -40% 0px' });
+
+  sections.forEach(function (section) {
+    observer.observe(section);
+  });
+})();
+
+/* ============================================================
+   FADE-IN SECTIONS ON SCROLL (IntersectionObserver)
+   ============================================================ */
+(function initFadeIn() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  const elements = document.querySelectorAll('.fade-in');
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  elements.forEach(function (el) {
+    observer.observe(el);
+  });
+})();
+
+/* ============================================================
+   EXPERIENCE CARDS — STAGGER FADE FROM LEFT
+   ============================================================ */
+(function initExpCards() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = document.querySelectorAll('.exp-card');
+
+  if (prefersReduced) {
+    cards.forEach(function (card) {
+      card.classList.add('visible');
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        const card = entry.target;
+        const index = Array.from(cards).indexOf(card);
+        setTimeout(function () {
+          card.classList.add('visible');
+        }, index * 150);
+        observer.unobserve(card);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach(function (card) {
+    observer.observe(card);
+  });
+})();
+
+/* ============================================================
+   STAT COUNT-UP ANIMATION
+   ============================================================ */
+(function initCountUp() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+
+  function easeOut(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function animateCount(el) {
+    const target = parseFloat(el.getAttribute('data-target'));
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1500;
+    const startTime = performance.now();
+
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeOut(progress);
+      const current = Math.round(eased * target);
+      el.textContent = current + suffix;
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        el.textContent = target + suffix;
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  if (prefersReduced) {
+    statNumbers.forEach(function (el) {
+      const target = el.getAttribute('data-target');
+      const suffix = el.getAttribute('data-suffix') || '';
+      el.textContent = target + suffix;
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  statNumbers.forEach(function (el) {
+    observer.observe(el);
+  });
+})();
+
+/* ============================================================
+   SKILL BAR FILL ANIMATION
+   ============================================================ */
+(function initSkillBars() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fills = document.querySelectorAll('.skill-bar-fill[data-width]');
+
+  if (prefersReduced) {
+    fills.forEach(function (fill) {
+      fill.style.width = fill.getAttribute('data-width') + '%';
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.getAttribute('data-width') + '%';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  fills.forEach(function (fill) {
+    observer.observe(fill);
+  });
+})();
+
+/* ============================================================
+   SMOOTH SCROLL FOR ANCHOR LINKS (fallback for older browsers)
+   ============================================================ */
+(function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      const targetId = anchor.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        const navHeight = 63;
+        const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({ top: targetPos, behavior: 'smooth' });
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
